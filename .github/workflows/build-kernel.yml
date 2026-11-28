@@ -229,6 +229,14 @@ jobs:
           PY
 
 
+      - name: Patch mem*.S weak symbol bindings for Clang IAS
+        run: |
+          cd kernel_workspace/android-kernel
+          for f in arch/arm64/lib/mem*.S; do
+            sed -i -E '/^[[:space:]]*\.weak[[:space:]]+(memcpy|memmove|memset|memcmp)[[:space:]]*$/d' "$f"
+          done
+          grep -n '\.weak' arch/arm64/lib/mem*.S || true
+          echo 'mem weak bindings patched'
       - name: Relax vendor -Werror flags
         run: |
           cd kernel_workspace/android-kernel

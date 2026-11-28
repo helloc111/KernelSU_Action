@@ -237,6 +237,19 @@ jobs:
           done
           grep -n '\.weak' arch/arm64/lib/mem*.S || true
           echo 'mem weak bindings patched'
+      - name: Skip DTBS build for Image-only kernel
+        run: |
+          cd kernel_workspace/android-kernel
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('arch/arm64/Makefile')
+          s = p.read_text()
+          old = 'all:\t$(KBUILD_DTBS) $(KBUILD_TARGET)'
+          new = 'all:\t$(KBUILD_TARGET)'
+          assert old in s, 'all target not found'
+          p.write_text(s.replace(old, new, 1))
+          print('dtbs removed from all target')
+          PY
       - name: Relax vendor -Werror flags
         run: |
           cd kernel_workspace/android-kernel

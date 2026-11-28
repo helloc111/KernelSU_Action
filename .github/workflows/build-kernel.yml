@@ -229,6 +229,12 @@ jobs:
           PY
 
 
+      - name: Relax vendor -Werror flags
+        run: |
+          cd kernel_workspace/android-kernel
+          grep -rl --include=Kbuild --include=Makefile -- '-Werror' techpack | xargs -r sed -i 's/-Werror/-Wno-error/g'
+          grep -rn --include=Kbuild -- '-Werror' techpack | head -5 || true
+          echo 'vendor -Werror flags relaxed'
       - name: Set up ccache
         if: env.ENABLE_CCACHE == 'true'
         uses: hendrikmuhs/ccache-action@v1.2

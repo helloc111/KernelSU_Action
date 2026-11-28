@@ -167,11 +167,11 @@ jobs:
       - name: Pin GNU make 4.2.1
         run: |
           # Old 4.19 trees fail on newer GNU make with "prerequisites cannot be
-          # defined in recipes"; build a known-good make into /usr/local/bin,
-          # which takes precedence over /usr/bin in the runner PATH.
-          curl -sSL -o make-4.2.1.tar.gz https://ftp.gnu.org/gnu/make/make-4.2.1.tar.gz
-          tar xf make-4.2.1.tar.gz
-          ( cd make-4.2.1 && ./configure --prefix=/usr/local >/dev/null && make -j"$(nproc)" >/dev/null && sudo make install >/dev/null )
+          # defined in recipes". Install the Ubuntu 20.04 make 4.2.1 binary
+          # (only needs libc6) into /usr/local/bin, ahead of /usr/bin.
+          curl -fsSL -o /tmp/make-4.2.1.deb http://launchpadlibrarian.net/381748557/make_4.2.1-1.2_amd64.deb
+          sudo dpkg-deb -x /tmp/make-4.2.1.deb /tmp/make-4.2.1
+          sudo install -m755 /tmp/make-4.2.1/usr/bin/make /usr/local/bin/make
           hash -r
           make --version | head -1
 

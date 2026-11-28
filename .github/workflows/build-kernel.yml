@@ -263,6 +263,12 @@ jobs:
           key: kernel-${{ env.DEVICE }}-${{ env.KSU_VARIANT }}-${{ env.KERNEL_VERSION }}
           max-size: 2G
 
+      - name: Debug defconfig (temporary)
+        run: |
+          set +e
+          ls -la kernel_workspace/android-kernel/arch/arm64/configs/vendor/lito-perf_defconfig
+          bash -x scripts/build.sh defconfig
+          echo "defconfig-exit=$?"
       - name: Build kernel
         run: bash scripts/build.sh all
 

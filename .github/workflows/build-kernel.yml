@@ -259,9 +259,9 @@ jobs:
       - name: Pin kernel localversion
         run: |
           cd kernel_workspace/android-kernel
-          printf '#!/bin/sh\nexit 0\n' > scripts/setlocalversion
+          printf '#!/bin/sh\necho "-perf+"\n' > scripts/setlocalversion
           chmod +x scripts/setlocalversion
-          echo 'setlocalversion disabled (release from CONFIG_LOCALVERSION only)'
+          echo 'setlocalversion pinned to -perf+'
       - name: Set up ccache
         if: env.ENABLE_CCACHE == 'true'
         uses: hendrikmuhs/ccache-action@v1.2
